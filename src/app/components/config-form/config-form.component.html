@@ -1,0 +1,52 @@
+<div class="card">
+    <h2>Adivina el número</h2>
+    <form [formGroup]="form" (ngSubmit)="recogerDatos()">
+
+        <label>Nombre</label>
+        <input formControlName="nombre" [disabled]="juegoEmpezado" />
+        <div class="feedback">
+            <span *ngIf="f['nombre'].invalid && (f['nombre'].dirty || f['nombre'].touched)">
+                <small *ngIf="f['nombre'].errors?.['required'] || f['nombre'].errors?.['blank']" class="error">
+                    El nombre no puede estar vacío
+                </small>
+            </span>
+            <span *ngIf="f['nombre'].valid"><small class="tick">✅</small></span>
+        </div>
+
+        <label>Apellido</label>
+        <input formControlName="apellido" [disabled]="juegoEmpezado" />
+        <div class="feedback">
+            <span *ngIf="f['apellido'].invalid && (f['apellido'].dirty || f['apellido'].touched)">
+                <small *ngIf="f['apellido'].errors?.['required'] || f['apellido'].errors?.['blank']" class="error">
+                    El apellido no puede estar vacío
+                </small>
+            </span>
+            <span *ngIf="f['apellido'].valid"><small class="tick">✅</small></span>
+        </div>
+
+        <label>Rango máximo (el número estará entre 0 y rango-1)</label>
+        <input type="number" formControlName="rangoMax" [disabled]="juegoEmpezado" />
+        <div class="feedback">
+            <span *ngIf="f['rangoMax'].invalid && (f['rangoMax'].dirty || f['rangoMax'].touched)">
+                <small *ngIf="f['rangoMax'].errors?.['required']" class="error">El rango es obligatorio</small>
+                <small *ngIf="f['rangoMax'].errors?.['min']" class="error">El rango debe ser como mínimo 4</small>
+            </span>
+            <span *ngIf="f['rangoMax'].valid"><small class="tick">✅</small></span>
+        </div>
+
+        <label>Número de intentos</label>
+        <input type="number" formControlName="intentos" [disabled]="juegoEmpezado" />
+        <div class="feedback">
+            <span *ngIf="f['intentos'].invalid && (f['intentos'].dirty || f['intentos'].touched)">
+                <small *ngIf="f['intentos'].errors?.['required']" class="error">Los intentos son obligatorios</small>
+                <small *ngIf="f['intentos'].errors?.['min']" class="error">Debes tener al menos 1 intento</small>
+            </span>
+            <span *ngIf="f['intentos'].valid"><small class="tick">✅</small></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit" [disabled]="form.invalid || juegoEmpezado">Recoger Datos</button>
+            <button type="button" (click)="reiniciarFormulario()">Reiniciar</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,46 @@
+.card { 
+    border: 1px solid #ddd; 
+    padding: 1rem; 
+    border-radius: 8px; 
+    max-width: 480px; 
+}
+
+label { 
+    display:block; 
+    margin-top:0.75rem; 
+}
+
+input { 
+    width:100%; 
+    padding:6px; 
+    font-size:14px; 
+}
+
+.error { 
+    color: #c00; 
+}
+
+.tick { 
+    color: green; 
+}
+
+.feedback { 
+    min-height:1.4rem; 
+}
+
+.actions { 
+    margin-top:1rem; 
+    display:flex; 
+    gap:0.5rem 
+}
+
+button[disabled] { 
+    opacity:0.6 
+}
+
+.summary { 
+    margin-top:1rem; 
+    background:#f7f7f7; 
+    padding:0.5rem; 
+    border-radius:4px 
+}

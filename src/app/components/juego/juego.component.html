@@ -1,0 +1,26 @@
+<div class="card game">
+    <h2 *ngIf="bienvenida">{{bienvenida}}</h2>
+
+
+    <div *ngIf="!juegoService.configuracion">
+        <p>Aún no has configurado el juego. Completa la configuración para empezar.</p>
+    </div>
+
+
+    <div *ngIf="juegoService.configuracion">
+        <p><strong>Intentos restantes:</strong> {{intentosRestantes}}</p>
+
+
+        <label>Introduce tu número</label>
+        <input type="number" [(ngModel)]="entrada" [disabled]="ganado || intentosRestantes <= 0" />
+        <div class="actions">
+            <button (click)="enviar()" [disabled]="entrada===null || ganado || intentosRestantes<=0">Enviar</button>
+        </div>
+
+
+        <div class="feedback-game">
+            <p *ngIf="mensaje" [class.win]="ganado">{{mensaje}}</p>
+            <p *ngIf="!ganado && intentosRestantes<=0">Se han agotado los intentos. Fin del juego.</p>
+        </div>
+    </div>
+</div>

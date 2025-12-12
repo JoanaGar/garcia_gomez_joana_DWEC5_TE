@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ConfigFormComponent } from './components/config-form/config-form.component';
+import { JuegoComponent } from './components/juego/juego.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    standalone: true,
+    imports: [CommonModule, ConfigFormComponent, JuegoComponent]
 })
-export class AppComponent {
-  title = 'garcia_gomez_joana_DWEC5_TE';
-}
+export class AppComponent {}
