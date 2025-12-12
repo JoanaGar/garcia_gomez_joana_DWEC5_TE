@@ -14,11 +14,9 @@ export class JuegoService {
   } 
   
   resetJuego() { 
-    if (!this._config) return;
-
-    const max = Math.max(4, Math.floor(this._config.rangoMax)); 
-    this.numeroSecreto = Math.floor(Math.random() * max); 
-    this.intentosRestantes = Math.max(1, Math.floor(this._config.intentos)); 
+    this._config = undefined; 
+    this.numeroSecreto = 0; 
+    this.intentosRestantes = 1; 
   }
   
   get configuracion() { 
